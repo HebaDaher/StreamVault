@@ -8,19 +8,26 @@ import java.sql.SQLException;
  * DatabaseConnection — single-responsibility utility that opens and closes
  * JDBC connections to the streamvault MySQL database.
  *
- * Change DB_USER / DB_PASSWORD to match your local MySQL credentials.
+ * Set the STREAMVAULT_DB_USER and STREAMVAULT_DB_PASSWORD environment variables
+ * to your local MySQL credentials.
  */
 public class DatabaseConnection {
 
-    // ── CHANGE DB_PASSWORD to match your MySQL installation ───────────────
+    // ── Set STREAMVAULT_DB_USER / STREAMVAULT_DB_PASSWORD for your MySQL ──
     //    DB name is "streamvault" — matches the streamvault_database.sql file
     private static final String DB_URL      = "jdbc:mysql://localhost:3306/streamvault"
                                             + "?useSSL=false"
                                             + "&serverTimezone=UTC"
                                             + "&allowPublicKeyRetrieval=true"
                                             + "&characterEncoding=UTF-8";
-    private static final String DB_USER     = "root";          // ← your MySQL username
-    private static final String DB_PASSWORD = "777888777888";  // ← YOUR MySQL password here
+    // Read from environment variables so no password is stored in the code.
+    private static final String DB_USER     = envOr("STREAMVAULT_DB_USER", "root");
+    private static final String DB_PASSWORD = envOr("STREAMVAULT_DB_PASSWORD", "");
+
+    private static String envOr(String name, String fallback) {
+        String v = System.getenv(name);
+        return (v == null || v.isEmpty()) ? fallback : v;
+    }
     // ───────────────────────────────────────────────────────────────────────
 
     static {

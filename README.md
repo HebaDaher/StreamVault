@@ -1,5 +1,10 @@
 # StreamVault – Content Streaming & Analytics Platform
 
+> **Team project for the Database course, Spring 2026** (Canadian University Dubai).
+> Copied from the original repository by **Sara Ammar**: [saraammarhusham/StreamVault_Phase4](https://github.com/saraammarhusham/StreamVault_Phase4). The full commit history is kept, so every commit still shows its real author.
+>
+> **Contributors:** Sara Ammar ([@saraammarhusham](https://github.com/saraammarhusham)) · Heba Daher ([@HebaDaher](https://github.com/HebaDaher))
+
 ## 📖 Project Description
 
 StreamVault is a full-stack Java web application developed to simulate a modern content streaming platform with integrated analytics capabilities.
@@ -51,7 +56,7 @@ The application follows a **3-layer architecture**:
 | ---------- | --------------------- |
 | Backend    | Java (Servlets, JSP)  |
 | Server     | Apache Tomcat 10.1    |
-| Database   | MySQL                 |
+| Database   | MySQL (relational data) and MongoDB (analytics) |
 | Build Tool | Maven                 |
 | Frontend   | HTML, CSS, JavaScript |
 
@@ -101,7 +106,7 @@ webapp/
 1. Clone the repository:
 
    ```
-   git clone https://github.com/saraammarhusham/StreamVault_Phase4.git
+   git clone https://github.com/HebaDaher/StreamVault.git
    ```
 
 2. Open the project in IntelliJ IDEA
@@ -113,8 +118,9 @@ webapp/
 
 4. Configure Database:
 
-   * Update JDBC connection settings
-   * Ensure database schema is created
+   * Create the schema with `streamvault2/streamvault_database.sql`, then run `streamvault2/setup_phase4.sql`
+   * Set the environment variables `STREAMVAULT_DB_USER` and `STREAMVAULT_DB_PASSWORD` to your MySQL login (read by `DatabaseConnection.java`)
+   * Start MongoDB locally on `mongodb://localhost:27017` for the analytics dashboard
 
 5. Run the application
 
@@ -154,8 +160,8 @@ webapp/
 
 ## 👥 Contributors
 
-* **Sara Ammar**
-* *Heba Daher*
+* **Sara Ammar** ([@saraammarhusham](https://github.com/saraammarhusham)): original repository
+* **Heba Daher** ([@HebaDaher](https://github.com/HebaDaher)): contributor
 
 ---
 
@@ -164,3 +170,9 @@ webapp/
 This project is developed for academic purposes and is not intended for commercial use.
 
 ---
+
+## 🔗 Links
+
+- **This repository:** https://github.com/HebaDaher/StreamVault
+- **Original repository (Sara Ammar):** https://github.com/saraammarhusham/StreamVault_Phase4
+- **Heba's profile:** https://github.com/HebaDaher
